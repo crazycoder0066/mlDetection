@@ -12,7 +12,7 @@ import cv2
 from ultralytics import YOLO
 
 PERSON_CLASS_ID = 0  # COCO class 0 is "person"
-DEFAULT_MODEL = "yolo11n.pt"  # downloaded automatically on first run
+DEFAULT_MODEL = "yolo26n.pt"  # downloaded automatically on first run
 
 _model = None
 

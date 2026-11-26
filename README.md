@@ -1,6 +1,6 @@
 # mlDetection
 
-Detects whether a person is present in an image using [YOLO](https://docs.ultralytics.com/) (`yolo11n`, via `ultralytics`).
+Detects whether a person is present in an image using [Ultralytics YOLO26n](https://docs.ultralytics.com/models/yolo26/).
 
 ## Requirements
 
@@ -14,7 +14,7 @@ uv installs the pinned Python (3.15) and dependencies automatically. The default
 uv sync
 ```
 
-The first run downloads the model weights (`yolo11n.pt`, about 5 MB) into the project folder, so it needs internet access once.
+The first run downloads the model weights (`yolo26n.pt`) into the project folder, so it needs internet access once.
 
 ### NVIDIA GPU
 
