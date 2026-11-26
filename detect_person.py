@@ -1,7 +1,7 @@
 """Detect whether a person is present in an image using YOLO.
 
 Usage:
-    uv run detect_person.py path/to/image.jpg [--conf 0.25] [--output out.jpg] [--show]
+    uv run detect_person.py path/to/image.jpg [--device cpu] [--conf 0.25] [--output out.jpg] [--show]
 
 Exit codes: 0 = person found, 1 = no person found, 2 = error.
 """
@@ -31,10 +31,10 @@ def load_image(path):
     return img
 
 
-def detect_people(img, conf=0.25, model_name=DEFAULT_MODEL):
-    """Return a list of (x1, y1, x2, y2, confidence) for people found in `img`."""
+def detect_people(img, conf=0.25, model_name=DEFAULT_MODEL, *, device=None):
+    """Return (x1, y1, x2, y2, confidence) detections using the selected YOLO device."""
     results = get_model(model_name)(
-        img, conf=conf, classes=[PERSON_CLASS_ID], verbose=False
+        img, conf=conf, classes=[PERSON_CLASS_ID], device=device, verbose=False
     )
     boxes = results[0].boxes
     return [
@@ -55,6 +55,7 @@ def draw_boxes(img, detections):
 def main():
     parser = argparse.ArgumentParser(description="Is there a person in the image?")
     parser.add_argument("image", help="path to input image")
+    parser.add_argument("--device", help="inference device, e.g. cpu or cuda:0 (default: automatic)")
     parser.add_argument("--conf", type=float, default=0.25,
                         help="confidence threshold (default: 0.25)")
     parser.add_argument("--output", help="save the annotated image to this path")
@@ -64,7 +65,7 @@ def main():
 
     try:
         img = load_image(args.image)
-        detections = detect_people(img, conf=args.conf)
+        detections = detect_people(img, conf=args.conf, device=args.device)
     except Exception as e:
         print(f"Error: {e}", file=sys.stderr)
         return 2
